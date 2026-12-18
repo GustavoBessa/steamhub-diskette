@@ -1,0 +1,32 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self' 'unsafe-inline'; script-src 'self';">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Meu Hub Steam</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="selector">
+    <button id="manage" class="manage-button" type="button">Gerenciar biblioteca</button>
+    <div id="selected-art" class="selected-art">
+      <img id="game-image" alt="" draggable="false" hidden>
+      <div class="art-shade"></div>
+      <div class="window-drag-strip" aria-hidden="true"></div>
+      <button id="close" class="image-close" type="button" aria-label="Fechar" title="Fechar">×</button>
+    </div>
+    <section class="game-list-panel" aria-label="Coleção">
+      <div class="collection-heading">
+        <h1 id="collection-name"></h1>
+        <button id="installed-filter" class="installed-filter" type="button" aria-label="Mostrar apenas jogos instalados" aria-pressed="false"></button>
+      </div>
+      <div id="game-list" class="game-list" role="listbox" aria-label="Jogos"></div>
+      <p id="empty" hidden>Esta coleção não possui jogos.</p>
+    </section>
+  </main>
+  <script src="data.js"></script>
+  <script src="game-images.js"></script>
+  <script src="renderer.js"></script>
+</body>
+</html>

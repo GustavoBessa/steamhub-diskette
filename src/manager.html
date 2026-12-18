@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; img-src 'self' https: data:; style-src 'self'; script-src 'self';">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gerenciar biblioteca — Meu Hub Steam</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="manager.css">
+</head>
+<body>
+  <main class="manager-shell">
+    <header class="manager-header">
+      <div><span class="eyebrow">MEU HUB STEAM</span><h1>Gerenciar biblioteca</h1></div>
+      <button id="close" class="image-close" type="button" aria-label="Fechar gerenciador">×</button>
+    </header>
+    <div class="manager-content">
+      <div class="forms">
+        <section class="glass-panel">
+          <h2>Coleções</h2>
+          <p>Organize seus jogos em grupos. Um jogo pode participar de várias coleções.</p>
+          <label for="collection-select">Editar coleção</label>
+          <select id="collection-select"><option value="">Nova coleção</option></select>
+          <form id="collection-form">
+            <fieldset id="collection-fields">
+              <label for="collection-name">Nome da coleção</label>
+              <input id="collection-name" required maxlength="100" placeholder="Ex.: Favoritos">
+              <label for="collection-search">Jogos da coleção</label>
+              <input id="collection-search" type="search" placeholder="Buscar por nome ou AppID">
+              <p id="collection-count" class="hint">0 selecionados</p>
+              <div id="collection-games" class="collection-games"></div>
+              <button class="primary" type="submit">Salvar coleção</button>
+            </fieldset>
+          </form>
+          <div class="collection-actions">
+            <button id="collection-open" class="secondary" type="button" disabled>Abrir coleção</button>
+            <button id="collection-delete" class="secondary danger" type="button" disabled>Excluir coleção</button>
+          </div>
+          <p id="collection-link" class="hint"></p>
+          <p id="collection-status" class="status" role="status" aria-live="polite"></p>
+        </section>
+        <section class="glass-panel">
+          <h2>Cadastrar jogo</h2>
+          <p>Adicione um jogo à coleção de todos os jogos.</p>
+          <form id="add-form">
+            <label for="app-id">AppID da Steam</label>
+            <input id="app-id" required inputmode="numeric" pattern="[1-9][0-9]{0,9}" placeholder="Ex.: 730" maxlength="10">
+            <label for="game-name">Nome do jogo</label>
+            <input id="game-name" required maxlength="200" placeholder="Ex.: Counter-Strike 2">
+            <label for="game-art">Imagem HTTPS <span>(opcional)</span></label>
+            <input id="game-art" type="url" placeholder="Imagem padrão da Steam se ficar em branco">
+            <button class="primary" type="submit">Cadastrar jogo</button>
+            <p id="add-status" class="status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <section class="glass-panel">
+          <h2>Sincronizar com a Steam</h2>
+          <p>Importe os jogos da sua conta, inclusive os não instalados. Os detalhes dos jogos precisam estar visíveis à API.</p>
+          <form id="sync-form">
+            <label for="steam-id">SteamID64</label>
+            <input id="steam-id" required inputmode="numeric" pattern="7656119[0-9]{10}" maxlength="17" placeholder="17 dígitos, disponível nos dados da conta Steam">
+            <label for="api-key">Chave da API Steam</label>
+            <input id="api-key" required type="password" autocomplete="off" spellcheck="false" pattern="[a-fA-F0-9]{32}" maxlength="32" placeholder="Informe sua chave na primeira configuração">
+            <p id="config-status" class="hint" role="status">Sua chave será salva com proteção neste computador.</p>
+            <button id="save-config" class="secondary" type="button">Salvar configuração Steam</button>
+            <button id="api-help" class="text-button" type="button">Obter minha chave na Steam ↗</button>
+            <button class="primary" type="submit">Sincronizar biblioteca</button>
+            <p class="hint">Adiciona jogos novos sem duplicar ou remover os existentes.</p>
+            <p id="sync-status" class="status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+        <section class="glass-panel">
+          <h2>Família Steam</h2>
+          <p>Consulte as bibliotecas públicas dos membros usando sua chave Steam salva.</p>
+          <form id="family-form">
+            <label for="family-members">Membros da família</label>
+            <textarea id="family-members" rows="5" maxlength="600" placeholder="Ana | 76561198000000001&#10;Pedro | 76561198000000002"></textarea>
+            <p class="hint">Um membro por linha: nome | SteamID64. Até 5 membros, com detalhes dos jogos públicos. Não inclua sua própria conta.</p>
+            <button id="family-save" class="secondary" type="button">Salvar membros</button>
+            <button id="family-submit" class="primary" type="submit">Sincronizar membros</button>
+            <button id="family-cancel" class="secondary" type="button" hidden>Cancelar consulta</button>
+            <p class="hint">Cada jogo aparece uma vez. Títulos sem a indicação de compartilhamento na loja ficam ocultos; consultas inconclusivas recebem um ícone cinza. A loja não confirma seu acesso pela família. A primeira consulta pode levar alguns minutos.</p>
+            <p id="family-status" class="status" role="status" aria-live="polite"></p>
+          </form>
+        </section>
+      </div>
+      <section class="glass-panel catalog-panel">
+        <div class="catalog-heading"><h2>Seus jogos</h2><span id="game-count">0 jogos</span><button id="installed-filter" class="installed-filter" type="button" aria-label="Mostrar apenas jogos instalados" aria-pressed="false"></button></div>
+        <label class="sr-only" for="search">Buscar jogos</label>
+        <input id="search" type="search" placeholder="Buscar por nome ou AppID">
+        <p id="catalog-status" class="status" role="status"></p>
+        <ul id="catalog" class="catalog"></ul>
+      </section>
+    </div>
+  </main>
+  <script src="game-images.js"></script>
+  <script src="collections.js"></script>
+  <script src="manager.js"></script>
+</body>
+</html>
